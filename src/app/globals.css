@@ -1,0 +1,322 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #1f2937;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark mode styles */
+.dark body,
+html.dark body {
+  background-color: #111827;
+  color: #f3f4f6;
+}
+
+html.dark {
+  background-color: #111827;
+}
+
+/* Lined Paper Effect for Notes */
+.lined-paper {
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    #e5d4c0 27px,
+    #e5d4c0 28px
+  );
+  background-position: 0 12px;
+}
+
+.dark .lined-paper {
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    #374151 27px,
+    #374151 28px
+  );
+}
+
+/* Calendar Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+/* Page Flip Animations */
+@keyframes flipNext {
+  0% {
+    transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(-90deg);
+  }
+  100% {
+    transform: rotateY(0deg);
+  }
+}
+
+@keyframes flipPrev {
+  0% {
+    transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(90deg);
+  }
+  100% {
+    transform: rotateY(0deg);
+  }
+}
+
+.animate-flip-next {
+  animation: flipNext 0.6s ease-in-out;
+  transform-origin: left center;
+}
+
+.animate-flip-prev {
+  animation: flipPrev 0.6s ease-in-out;
+  transform-origin: right center;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Page turn shadow effect */
+@keyframes pageTurnShadow {
+  0% {
+    box-shadow: none;
+  }
+  50% {
+    box-shadow: -20px 0 40px rgba(0, 0, 0, 0.3);
+  }
+  100% {
+    box-shadow: none;
+  }
+}
+
+.page-turn-shadow {
+  animation: pageTurnShadow 0.6s ease-in-out;
+}
+
+/* Holiday marker pulse */
+@keyframes holidayPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+.holiday-pulse:hover {
+  animation: holidayPulse 0.3s ease-in-out;
+}
+
+/* Confetti animation */
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.animate-confetti-fall {
+  animation: confettiFall 3s ease-out forwards;
+}
+
+/* Today pulse animation */
+@keyframes todayPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 8px rgba(59, 130, 246, 0);
+  }
+}
+
+.animate-pulse-today {
+  animation: todayPulse 1s ease-in-out;
+}
+
+/* Selection highlight effect */
+@keyframes pulse-selection {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+  }
+}
+
+.pulse-selection {
+  animation: pulse-selection 2s ease-in-out infinite;
+}
+
+/* Theme transition */
+.theme-transition {
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+}
+
+/* Smooth transitions for day cells */
+.day-cell-transition {
+  transition: all 0.15s ease-out;
+}
+
+/* Custom scrollbar for notes panel */
+.notes-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.notes-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.notes-panel::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.notes-panel::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Dark mode scrollbar */
+.dark .notes-panel::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.dark .notes-panel::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--theme-primary, #3B82F6);
+  outline-offset: 2px;
+}
+
+/* Responsive touch targets */
+@media (max-width: 768px) {
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Holiday badge styles */
+.holiday-badge {
+  position: relative;
+}
+
+.holiday-badge::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--theme-accent, #F59E0B);
+}
+
+/* Smooth color transitions for themed elements */
+[style*="--theme-primary"] {
+  transition: all 0.3s ease;
+}
+
+/* Swipe indicator animation */
+@keyframes swipeHint {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateX(10px);
+    opacity: 1;
+  }
+}
+
+.swipe-hint {
+  animation: swipeHint 2s ease-in-out infinite;
+}
+
+/* Button hover effects */
+button {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* Tooltip fade in */
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.group:hover .group-hover\:opacity-100 {
+  animation: tooltipFadeIn 0.2s ease-out forwards;
+}
